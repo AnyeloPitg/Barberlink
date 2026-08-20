@@ -1,0 +1,1 @@
+esta carpeta es netamente para usar plantilla y facilitar el desarollo en el entorno laravel, plantillas de paginas completas

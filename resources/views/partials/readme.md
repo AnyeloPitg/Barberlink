@@ -1,0 +1,1 @@
+esta carpeta es como plantillas pero un poco recortada, es mas pra usar plantillas de pequeños bloques de codigo que se repiten
