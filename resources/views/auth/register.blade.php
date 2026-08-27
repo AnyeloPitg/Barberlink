@@ -1,74 +1,231 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear cuenta | BARBERLINK</title>
 
-<div class="max-w-md mx-auto mt-10 p-6 bg-white rounded-lg shadow-md">
-    <h2 class="text-2xl font-bold mb-6 text-center">Crear Cuenta</h2>
- 
- 
-    <form method="POST" action="{{ route('validate-register') }}">
-    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
-        <!-- Nombre -->
-        <div class="mb-4">
-            <label for="nombre" class="block text-sm font-medium text-gray-700">Nombre</label>
-            <input type="text" name="nombre" id="nombre" value="{{ old('nombre') }}" required autofocus
-                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-2 border">
-            @error('nombre')
-                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-            @enderror
+    {{-- Paleta de colores tomada de partials --}}
+    @include('partials.barber-style')
+</head>
+<body class="barber-theme auth-page">
+
+    <div class="auth-card p-4 p-md-5" style="max-width: 35rem;">
+
+        {{-- icono de barberlink--}}
+        <div class="text-center mb-4">
+            <div class="brand-icon mb-3"><i class="bi bi-scissors"></i></div>
+            <h1 class="h4 fw-bold text-uppercase" style="letter-spacing: 2px; color: var(--bb-gold);">
+                BarberLink
+            </h1>
+            <p class="text-secondary small mb-0">Crea tu cuenta para reservar citas</p>
         </div>
 
-        <!-- Apellido -->
-        <div class="mb-4">
-            <label for="apellido" class="block text-sm font-medium text-gray-700">Apellido</label>
-            <input type="text" name="apellido" id="apellido" value="{{ old('apellido') }}" required
-                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-2 border">
-            @error('apellido')
-                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-            @enderror
+        {{-- Link de rutas para hacer posible la interaccion entre el modelo y la vista--}}
+        <form method="POST" action="{{ route('validate-register') }}" novalidate>
+            @csrf
+ {{-- Formulario para el registro de un nuevo usuario--}}
+            <div class="row g-3">
+                <!-- Nombre -->
+                <div class="col-12 col-sm-6">
+                    <label for="nombre" class="form-label small">Nombre</label>
+
+                    <div class="position-relative">
+                        <i class="bi bi-person input-icon"></i>
+                        <input
+                            type="text"
+                            name="nombre"
+                            id="nombre"
+                            value="{{ old('nombre') }}"
+                            class="form-control @error('nombre') is-invalid @enderror"
+                            placeholder="Tu nombre"
+                            required
+                            autofocus
+                        >
+                    </div>
+
+                    @error('nombre')
+                        <div class="invalid-feedback d-block">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <!-- Apellido -->
+                <div class="col-12 col-sm-6">
+                    <label for="apellido" class="form-label small">Apellido</label>
+
+                    <div class="position-relative">
+                        <i class="bi bi-person-badge input-icon"></i>
+                        <input
+                            type="text"
+                            name="apellido"
+                            id="apellido"
+                            value="{{ old('apellido') }}"
+                            class="form-control @error('apellido') is-invalid @enderror"
+                            placeholder="Tu apellido"
+                            required
+                        >
+                    </div>
+
+                    @error('apellido')
+                        <div class="invalid-feedback d-block">{{ $message }}</div>
+                    @enderror
+                </div>
+            </div>
+
+            <!-- Teléfono -->
+            <div class="mb-3 mt-3">
+                <label for="telefono" class="form-label small">Teléfono</label>
+
+                <div class="position-relative">
+                    <i class="bi bi-telephone input-icon"></i>
+                    <input
+                        type="tel"
+                        name="telefono"
+                        id="telefono"
+                        value="{{ old('telefono') }}"
+                        class="form-control @error('telefono') is-invalid @enderror"
+                        placeholder="300 000 0000"
+                        required
+                    >
+                </div>
+
+                @error('telefono')
+                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label for="email" class="form-label small">Correo electrónico</label>
+
+                <div class="position-relative">
+                    <i class="bi bi-envelope input-icon"></i>
+                    <input
+                        type="email"
+                        name="email"
+                        id="email"
+                        value="{{ old('email') }}"
+                        class="form-control @error('email') is-invalid @enderror"
+                        placeholder="usuario@correo.com"
+                        required
+                    >
+                </div>
+
+                @error('email')
+                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <!-- Contraseña -->
+            <div class="mb-3">
+                <label for="password" class="form-label small">Contraseña</label>
+
+                <div class="position-relative">
+                    <i class="bi bi-lock input-icon"></i>
+                    <input
+                        type="password"
+                        name="password"
+                        id="password"
+                        class="form-control @error('password') is-invalid @enderror"
+                        placeholder="••••••••"
+                        required
+                    >
+                    <button type="button" class="password-toggle" onclick="togglePassword('password', this)">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
+
+                <div class="form-text text-secondary small">Mínimo 8 caracteres.</div>
+
+                @error('password')
+                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <!-- Confirmar Contraseña -->
+            <div class="mb-4">
+                <label for="password_confirmation" class="form-label small">Confirmar contraseña</label>
+
+                <div class="position-relative">
+                    <i class="bi bi-shield-lock input-icon"></i>
+                    <input
+                        type="password"
+                        name="password_confirmation"   {{--Esta propiedad le permite a laravel comprobar que coincide con el campo password   --}}
+                        id="password_confirmation"
+                        class="form-control"
+                        placeholder="••••••••"
+                        required
+                    >
+                    <button type="button" class="password-toggle" onclick="togglePassword('password_confirmation', this)">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
+
+                <small id="match-text" class="d-block mt-1"></small>
+            </div>
+
+            <button type="submit" class="btn btn-gold w-100 py-2">
+                <i class="bi bi-person-plus me-2"></i>Registrarse
+            </button>
+        </form>
+
+        <div class="text-center mt-4 small text-secondary">
+            ¿Ya tienes cuenta?
+            <a href="{{ route('login') }}">Inicia sesión aquí</a>
         </div>
 
-        <!-- Teléfono -->
-        <div class="mb-4">
-            <label for="telefono" class="block text-sm font-medium text-gray-700">Teléfono</label>
-            <input type="tel" name="telefono" id="telefono" value="{{ old('telefono') }}" required
-                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-2 border">
-            @error('telefono')
-                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-            @enderror
+        <div class="text-center mt-3">
+            <a href="{{ url('/') }}" class="small text-secondary">
+                <i class="bi bi-arrow-left me-1"></i>Volver al inicio
+            </a>
         </div>
 
-        <!-- Email -->
-        <div class="mb-4">
-            <label for="email" class="block text-sm font-medium text-gray-700">Correo Electrónico</label>
-            <input type="email" name="email" id="email" value="{{ old('email') }}" required
-                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-2 border">
-            @error('email')
-                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-            @enderror
-        </div>
+    </div>
+ {{-- Js --}}
+  {{--Esta funcion permite ver o ocultar la contraseña  --}}         
+    <script>
+      
+                       
+        function togglePassword(inputId, button) {
+            const input = document.getElementById(inputId);
+            const icon = button.querySelector('i');
 
-        <!-- Contraseña -->
-        <div class="mb-4">
-            <label for="password" class="block text-sm font-medium text-gray-700">Contraseña</label>
-            <input type="password" name="password" id="password" required
-                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-2 border">
-            @error('password')
-                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-            @enderror
-        </div>
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('bi-eye', 'bi-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('bi-eye-slash', 'bi-eye');
+            }
+        }
 
-        <!-- Confirmar Contraseña -->
-        <div class="mb-6">
-            <label for="password_confirmation" class="block text-sm font-medium text-gray-700">Confirmar Contraseña</label>
-            <input type="password" name="password_confirmation" id="password_confirmation" required
-                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-2 border">
-        </div>
+        // Coincidencia de contraseñas en tiempo real (solo visual)
+        const password = document.getElementById('password');
+        const confirmation = document.getElementById('password_confirmation');
+        const matchText = document.getElementById('match-text');
 
-        <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
-            Registrarse
-        </button>
+        function checkMatch() {
+            if (confirmation.value === '') {
+                matchText.textContent = '';
+                return;
+            }
 
-        <p class="mt-4 text-center text-sm text-gray-600">
-            ¿Ya tienes cuenta? <a href="{{ route('login') }}" class="text-indigo-600 hover:text-indigo-500">Inicia sesión aquí</a>
-        </p>
-    </form>
-</div>
+            if (password.value === confirmation.value) {
+                matchText.textContent = '✓ Las contraseñas coinciden';
+                matchText.style.color = '#198754';
+            } else {
+                matchText.textContent = '✗ Las contraseñas no coinciden';
+                matchText.style.color = '#dc3545';
+            }
+        }
+
+        password.addEventListener('input', checkMatch);
+        confirmation.addEventListener('input', checkMatch);
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

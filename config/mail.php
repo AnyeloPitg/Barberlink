@@ -39,14 +39,12 @@ return [
 
         'smtp' => [
             'transport' => 'smtp',
-            'scheme' => env('MAIL_SCHEME'),
-            'url' => env('MAIL_URL'),
-            'host' => env('MAIL_HOST', '127.0.0.1'),
-            'port' => env('MAIL_PORT', 2525),
-            'username' => env('MAIL_USERNAME'),
-            'password' => env('MAIL_PASSWORD'),
+            'host' => env('MAIL_HOST', default: 'smtp.gmail.com'),
+            'port' => env('MAIL_PORT', default: 587),
+            'username' => env('MAIL_USERNAME', default: 'anyelozprop1@gmail.com'),
+            'password' => env('MAIL_PASSWORD', default: 'dqfzmohwmsrdhom'),
             'timeout' => null,
-            'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
+            'local_domain' => env(key:'MAIL_EHLO_DOMAIN', default: 'tls'),
         ],
 
         'ses' => [
