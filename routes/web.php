@@ -17,9 +17,9 @@ Route::view('/login', 'auth.login')->name('login'); //vista de inicio de sesion
 Route::view('/register', 'auth.register')->name('register'); //vista de registro
 
 // ---------- Paneles (solo logueados) ----------
-Route::view('/hclient', 'livewire.dashboards.cliente')->middleware('auth')->name('hclient'); //panel cliente
-Route::view('/hbarbero', 'livewire.dashboards.barbero')->middleware('auth')->name('hbarbero'); //panel barbero
-Route::view('/hadmin', 'livewire.dashboards.admin')->middleware('auth')->name('hadmin'); // panel administrador
+Route::view('/hclient', 'dashboards.cliente')->middleware('auth')->name('hclient'); //panel cliente
+Route::view('/hbarbero', 'dashboards.barbero')->middleware('auth')->name('hbarbero'); //panel barbero
+Route::view('/hadmin', 'dashboards.admin')->middleware('auth')->name('hadmin'); // panel administrador
 
 // ---------- Autenticación ----------
 Route::post('/validate-register', [registercontroller::class, 'Register'])->name('validate-register'); //formulario de registro

@@ -35,14 +35,14 @@
             min-height: 100vh;
             background:
                 linear-gradient(rgba(11, 15, 25, .55), rgba(11, 15, 25, .92)),
-                url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1920&q=80');
+               url('{{ asset('images/background-index.jpg') }}');
             background-position: center;
             background-size: cover;
             display: flex;
             flex-direction: column;
         }
 
-        /* ---------- Navbar fijo que cambia al bajar ---------- */
+        /* ---------- Navbar ---------- */
         .navbar-hero {
             background: transparent;
             padding: 1.25rem 0;
@@ -343,7 +343,7 @@
         </div>
     </footer>
 
-    {{-- Navbar: transparente arriba, sólido al bajar --}}
+    {{-- Navbar dinamica--}}
     <script>
         const navbar = document.getElementById('navbarHero');
 

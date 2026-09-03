@@ -24,7 +24,7 @@
             <p class="text-secondary small mb-0">Crea tu cuenta para reservar citas</p>
         </div>
 
-        {{-- Link de rutas para hacer posible la interaccion entre el modelo y la vista--}}
+        {{-- Link de rutas para hacer posible la interaccion entre el controlador y la vista--}}
         <form method="POST" action="{{ route('validate-register') }}" novalidate>
             @csrf
  {{-- Formulario para el registro de un nuevo usuario--}}
