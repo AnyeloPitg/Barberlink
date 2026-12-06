@@ -5,6 +5,8 @@ namespace App\Providers;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Pagination\Paginator;
+use Carbon\Carbon;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -15,6 +17,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+
+        Paginator::useBootstrapFive();
+          Carbon::setLocale('es');
         // Construye el enlace ABSOLUTO manualmente (no depende de route() ni del request)
         ResetPassword::createUrlUsing(function ($user, string $token) {
             $base = rtrim(config('app.url'), '/');
