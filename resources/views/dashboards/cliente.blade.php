@@ -12,7 +12,7 @@
     {{-- Paleta de colores de BARBERLINK --}}
     @include('partials.barber-style')
 </head>
-<body class="barber-theme barber-page">
+<body class="barber-theme barber-page d-flex flex-column min-vh-100">
 
     <div class="barber-stripe"></div>
 
@@ -26,7 +26,7 @@
 
     {{-- Navbar --}}
     <nav class="navbar px-3 px-lg-4 py-3">
-        <div class="container-xxl">
+        <div class="container-fluid px-4 px-lg-5">
             <a class="navbar-brand text-light" href="{{ url('/') }}">
                 <i class="bi bi-scissors text-gold me-2"></i>Barber<span>Link</span>
             </a>
@@ -36,7 +36,6 @@
                     <i class="bi bi-person-circle text-gold me-1"></i>{{ $nombreCompleto }}
                 </span>
 
-                {{-- Tu cierre de sesión, sin cambios --}}
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="btn btn-outline-gold btn-sm">
@@ -47,11 +46,10 @@
         </div>
     </nav>
 
-    {{-- container-xxl: aprovecha monitores grandes --}}
-    <main class="flex-grow-1 container-xxl py-5">
+    <main class="flex-grow-1 container-fluid px-4 px-lg-5 py-4">
 
-        {{-- Bienvenida --}}
-        <div class="mb-5">
+        {{-- ---------- Bienvenida ---------- --}}
+        <div class="mb-4">
             <p class="hero-badge text-uppercase mb-2">Panel de cliente</p>
             <h1 class="h2 fw-bold">
                 ¡Bienvenido, <span class="text-gold">{{ $nombreCompleto }}</span>!
@@ -59,88 +57,103 @@
             <p class="text-secondary mb-0">¿Qué deseas hacer hoy en tu barbería?</p>
         </div>
 
-        {{-- Estadísticas: 2 por fila en celular, 3 en PC --}}
-        <div class="row g-4 mb-5">
+        {{-- ---------- Estadísticas ---------- --}}
+        <div class="row g-3 mb-4">
             <div class="col-6 col-md-4">
                 <div class="card-barber p-4 text-center">
-                    <div class="h3 fw-bold text-gold mb-0">{{ $totalCitas }}</div>
+                    <div class="h2 fw-bold text-gold mb-0">{{ $totalCitas }}</div>
                     <small class="text-secondary">Mis citas</small>
                 </div>
             </div>
             <div class="col-6 col-md-4">
                 <div class="card-barber p-4 text-center">
-                    <div class="h3 fw-bold text-gold mb-0">{{ $totalServicios }}</div>
+                    <div class="h2 fw-bold text-gold mb-0">{{ $totalServicios }}</div>
                     <small class="text-secondary">Servicios</small>
                 </div>
             </div>
             <div class="col-6 col-md-4">
                 <div class="card-barber p-4 text-center">
-                    <div class="h3 fw-bold text-gold mb-0">{{ ucfirst($user->rol ?? 'cliente') }}</div>
+                    <div class="h2 fw-bold text-gold mb-0">{{ ucfirst($user->rol ?? 'cliente') }}</div>
                     <small class="text-secondary">Mi rol</small>
                 </div>
             </div>
         </div>
 
-        {{-- Opciones: 1 en celular, 2 en tablet, 3 en PC, 4 en pantallas gigantes --}}
-        <div class="row g-4">
-            <div class="col-12 col-sm-6 col-lg-4 col-xxl-3">
-                <div class="card-barber p-4">
-                    <span class="badge text-bg-warning float-end">Próximamente</span>
-                    <div class="feature-icon mb-3"><i class="bi bi-calendar2-plus"></i></div>
-                    <h5 class="text-light">Agendar cita</h5>
-                    <p class="small text-secondary mb-0">Elige servicio, barbero y hora.</p>
+        {{-- ---------- Puertas: 3 por fila, todas parejas ---------- --}}
+        <div class="row g-3">
+
+            {{-- Agendar cita --}}
+            <div class="col-6 col-md-4">
+    <a href="{{ route('citas.crear') }}" class="text-decoration-none text-reset d-block h-100">
+        <div class="card-barber p-4 h-100 position-relative" style="min-height:150px;">
+            <span class="badge text-bg-warning position-absolute top-0 end-0 m-3" style="font-size:.7rem;">Nuevo</span>
+            <div class="feature-icon mb-3" style="width:48px; height:48px; font-size:20px;">
+                <i class="bi bi-calendar-plus"></i>
+            </div>
+            <h3 class="h6 fw-bold mb-1" style="font-size:1rem;">Agendar cita</h3>
+            <p class="text-secondary mb-0" style="font-size:.8rem;">Elige servicios, barbero y horario.</p>
+        </div>
+    </a>
+</div>
+
+            {{-- Mis citas --}}
+            <div class="col-6 col-md-4">
+                <a href="{{ route('citas.mis') }}">
+                <div class="card-barber p-4 h-100 position-relative" style="min-height:150px;">
+                    <span class="badge text-bg-warning position-absolute top-0 end-0 m-3" style="font-size:.7rem;">Gestiona</span>
+                    <div class="feature-icon mb-3" style="width:48px; height:48px; font-size:20px;"><i class="bi bi-clock-history"></i></div>
+                    <h3 class="h6 fw-bold mb-1" style="font-size:1rem;">Mis citas</h3>
+                    <p class="text-secondary mb-0" style="font-size:.8rem;">Consulta o reprograma.</p>
                 </div>
+                </a>
             </div>
 
-            <div class="col-12 col-sm-6 col-lg-4 col-xxl-3">
-                <div class="card-barber p-4">
-                    <span class="badge text-bg-warning float-end">Próximamente</span>
-                    <div class="feature-icon mb-3"><i class="bi bi-clock-history"></i></div>
-                    <h5 class="text-light">Mis citas</h5>
-                    <p class="small text-secondary mb-0">Consulta o reprograma.</p>
-                </div>
-            </div>
-
-            <div class="col-12 col-sm-6 col-lg-4 col-xxl-3">
-                <a href="{{ url('/') }}" class="text-decoration-none">
-                    <div class="card-barber p-4">
-                        <div class="feature-icon mb-3"><i class="bi bi-scissors"></i></div>
-                        <h5 class="text-light">Servicios</h5>
-                        <p class="small text-secondary mb-0">Catálogo y precios.</p>
+            {{-- Servicios (puerta real al catálogo) --}}
+            <div class="col-6 col-md-4">
+                <a href="{{ url('/') }}" class="text-decoration-none text-reset d-block h-100">
+                    <div class="card-barber p-4 h-100 position-relative" style="min-height:150px;">
+                        <span class="badge text-bg-warning position-absolute top-0 end-0 m-3" style="font-size:.7rem;">Ver</span>
+                        <div class="feature-icon mb-3" style="width:48px; height:48px; font-size:20px;"><i class="bi bi-scissors"></i></div>
+                        <h3 class="h6 fw-bold mb-1" style="font-size:1rem;">Servicios</h3>
+                        <p class="text-secondary mb-0" style="font-size:.8rem;">Catálogo y precios.</p>
                     </div>
                 </a>
             </div>
 
-            <div class="col-12 col-sm-6 col-lg-4 col-xxl-3">
-                <div class="card-barber p-4">
-                    <span class="badge text-bg-warning float-end">Próximamente</span>
-                    <div class="feature-icon mb-3"><i class="bi bi-receipt"></i></div>
-                    <h5 class="text-light">Mis facturas</h5>
-                    <p class="small text-secondary mb-0">Pagos y comprobantes.</p>
+            {{-- Mis facturas --}}
+            <div class="col-6 col-md-4">
+                <div class="card-barber p-4 h-100 position-relative" style="min-height:150px;">
+                    <span class="badge text-bg-warning position-absolute top-0 end-0 m-3" style="font-size:.7rem;">Próximamente</span>
+                    <div class="feature-icon mb-3" style="width:48px; height:48px; font-size:20px;"><i class="bi bi-receipt"></i></div>
+                    <h3 class="h6 fw-bold mb-1" style="font-size:1rem;">Mis facturas</h3>
+                    <p class="text-secondary mb-0" style="font-size:.8rem;">Pagos y comprobantes.</p>
                 </div>
             </div>
 
-            <div class="col-12 col-sm-6 col-lg-4 col-xxl-3">
-                <div class="card-barber p-4">
-                    <span class="badge text-bg-warning float-end">Próximamente</span>
-                    <div class="feature-icon mb-3"><i class="bi bi-star"></i></div>
-                    <h5 class="text-light">Barbero favorito</h5>
-                    <p class="small text-secondary mb-0">Guarda tu barbero de confianza.</p>
+            {{-- Barbero favorito --}}
+            <div class="col-6 col-md-4">
+                <div class="card-barber p-4 h-100 position-relative" style="min-height:150px;">
+                    <span class="badge text-bg-warning position-absolute top-0 end-0 m-3" style="font-size:.7rem;">Próximamente</span>
+                    <div class="feature-icon mb-3" style="width:48px; height:48px; font-size:20px;"><i class="bi bi-star"></i></div>
+                    <h3 class="h6 fw-bold mb-1" style="font-size:1rem;">Barbero favorito</h3>
+                    <p class="text-secondary mb-0" style="font-size:.8rem;">Guarda tu barbero de confianza.</p>
                 </div>
             </div>
 
-            <div class="col-12 col-sm-6 col-lg-4 col-xxl-3">
-                <div class="card-barber p-4">
-                    <span class="badge text-bg-warning float-end">Próximamente</span>
-                    <div class="feature-icon mb-3"><i class="bi bi-person-gear"></i></div>
-                    <h5 class="text-light">Mi perfil</h5>
-                    <p class="small text-secondary mb-0">Actualiza tus datos.</p>
+            {{-- Mi perfil --}}
+            <div class="col-6 col-md-4">
+                <div class="card-barber p-4 h-100 position-relative" style="min-height:150px;">
+                    <span class="badge text-bg-warning position-absolute top-0 end-0 m-3" style="font-size:.7rem;">Próximamente</span>
+                    <div class="feature-icon mb-3" style="width:48px; height:48px; font-size:20px;"><i class="bi bi-person-gear"></i></div>
+                    <h3 class="h6 fw-bold mb-1" style="font-size:1rem;">Mi perfil</h3>
+                    <p class="text-secondary mb-0" style="font-size:.8rem;">Actualiza tus datos.</p>
                 </div>
             </div>
+
         </div>
 
-        {{-- Mis datos --}}
-        <div class="card-barber p-4 mt-5">
+        {{-- ---------- Mis datos ---------- --}}
+        <div class="card-barber p-4 mt-4">
             <h5 class="text-gold mb-4"><i class="bi bi-person-vcard me-2"></i>Mis datos</h5>
 
             <div class="row g-4 small">
@@ -150,7 +163,7 @@
                 </div>
                 <div class="col-6 col-md-3">
                     <span class="text-secondary d-block mb-1">Apellido</span>
-                        <span class="fw-semibold">{{ $user->apellido ? ucwords(strtolower($user->apellido)) : '—' }}</span>
+                    <span class="fw-semibold">{{ $user->apellido ? ucwords(strtolower($user->apellido)) : '—' }}</span>
                 </div>
                 <div class="col-6 col-md-3">
                     <span class="text-secondary d-block mb-1">Teléfono</span>
@@ -166,7 +179,7 @@
     </main>
 
     <footer class="footer-barber py-4 text-center text-secondary small">
-        <div class="container-xxl">© {{ date('Y') }} BARBERLINK</div>
+        <div class="container-fluid px-4 px-lg-5">© {{ date('Y') }} BARBERLINK</div>
     </footer>
 </body>
 </html>

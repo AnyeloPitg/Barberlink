@@ -2,44 +2,32 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
-use Laravel\Sanctum\HasApiTokens;
-use App\Mail\ResetPasswordMail;
-use Illuminate\Support\Facades\Mail;
 
 class usuarios extends Authenticatable
 {
-    use Notifiable;
+
+    protected $primaryKey = 'id';
+
+    public $incrementing = false;
+    
     protected $table = 'users';
 
-    protected $fillable = [
-        'nombre',
-        'apellido',
-        'telefono',
-        'email',
-        'password',
-        'rol',
-    ];
+    protected $fillable = ['nombre', 'apellido', 'telefono', 'email', 'rol'];
 
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
+    protected $hidden = ['remember_token'];
 
     protected $casts = [
-        'email_verified_at' => 'datetime',
-        'password' => 'hashed',
+        'codigo_expira' => 'datetime',
     ];
 
-    public function sendPasswordResetNotification($token)
+  public function barbero(): \Illuminate\Database\Eloquent\Relations\HasOne
 {
-    // Enlace absoluto construido con APP_URL (nunca sale roto)
-    $url = rtrim(config('app.url'), '/')
-         . '/reset-password/' . $token
-         . '?email=' . urlencode($this->email);
+    return $this->hasOne(Barbero::class, 'idusuario');
+}
 
-    Mail::to($this->email)->send(new ResetPasswordMail($url, $this->nombre));
+public function citas(): \Illuminate\Database\Eloquent\Relations\HasMany
+{
+    return $this->hasMany(Cita::class, 'idcliente');
 }
 }
